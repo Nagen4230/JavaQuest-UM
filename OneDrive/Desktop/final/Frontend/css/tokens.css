@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap');
+
+:root {
+  /* Minecraft Obsidian & Stone Surfaces */
+  --bg-canvas: #0d0e12;
+  --bg-surface: #181920;
+  --bg-card: #22242e;
+  --bg-elevated: #2c2f3b;
+  --bg-slot: #14151a;
+
+  /* Beveled Voxel Borders */
+  --border-hairline: #363947;
+  --border-subtle: #484c5e;
+  --border-active: #4ade80;
+  --border-focus: #3ce65a;
+
+  /* Dimension & Semantic Colors */
+  --color-overworld: #4ade80;
+  --color-overworld-glow: rgba(74, 222, 128, 0.25);
+  --color-nether: #f97316;
+  --color-nether-glow: rgba(249, 115, 22, 0.28);
+  --color-end: #c084fc;
+  --color-end-glow: rgba(192, 132, 252, 0.28);
+
+  --color-cyan: #4ade80;
+  --color-emerald: #3ce65a;
+  --color-amber: #facc15;
+  --color-crimson: #ef4444;
+
+  /* Text Colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Fonts */
+  --font-display: 'Silkscreen', monospace;
+  --font-ui: 'Silkscreen', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  /* Blocky Radii & 3D Bevels */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+
+  --voxel-bevel: inset 2px 2px 0px rgba(255, 255, 255, 0.14), inset -2px -2px 0px rgba(0, 0, 0, 0.55);
+  --voxel-slot: inset 2px 2px 0px rgba(0, 0, 0, 0.65), inset -2px -2px 0px rgba(255, 255, 255, 0.08);
+  --shadow-md: var(--voxel-bevel), 0 5px 0 #090a0d;
+  --shadow-glow-cyan: var(--voxel-bevel), 0 0 20px var(--color-overworld-glow);
+}
+
+code, pre, textarea, .code-editor {
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0 !important;
+}

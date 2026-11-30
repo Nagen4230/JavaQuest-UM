@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaQuest UM • WIX1002 Minecraft Coding Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css?v=4" />
+  <link rel="stylesheet" href="css/main.css?v=4" />
+</head>
+<body class="theme-minecraft-home" data-time-of-day="day">
+  <div id="voxel-sky-layer" aria-hidden="true">
+    <div class="voxel-celestial-orb"></div>
+    <div class="voxel-cloud cloud-1"></div>
+    <div class="voxel-cloud cloud-2"></div>
+    <div class="voxel-cloud cloud-3"></div>
+  </div>
+
+  <header class="top-navbar">
+    <div class="nav-brand">
+      <span class="brand-title">⛏️ JAVAQUEST UM</span>
+      <span class="course-pill">FCSIT • WIX1002</span>
+    </div>
+
+    <nav class="nav-links">
+      <button type="button" class="nav-btn" data-view="dashboard">⚡ Command Center</button>
+      <button type="button" class="nav-btn" data-view="arena">⚔️ Arena</button>
+      <button type="button" class="nav-btn" data-view="leaderboard">🏆 Hall of Fame</button>
+    </nav>
+
+    <div class="nav-hud-stats">
+      <div class="hud-pill" id="hud-hearts" title="Health Hearts">♥ ♥ ♥</div>
+      <div class="hud-pill" title="Total Mastery XP">⚡ <span class="stat-xp-val">0</span> XP</div>
+      <div class="hud-pill" title="Current Streak"><span class="stat-streak-val">0 🔥</span></div>
+      <button type="button" id="nav-auth-item" class="btn-auth-hud">Login</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- 1. AUTHENTICATION VIEW -->
+    <section id="view-auth" class="view-section active-view">
+      <div class="auth-grid">
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-filename">WIX1002_MinecraftRealm.java — OpenJDK 21</span>
+          </div>
+          <pre class="terminal-code"><code>// UM Faculty of Computer Science & Information Technology
+package edu.um.fcsit.wix1002;
+
+public class JavaQuestBoot {
+    public static void main(String[] args) {
+        System.out.println(">> Spawning in The Overworld...");
+        Player cadet = new Player("WIX1002_Cadet");
+        cadet.equipArmor(Armor.DIAMOND_HELMET);
+        cadet.enterDimension(Dimension.OVERWORLD);
+        System.out.println(">> Survive the Creeper timer & conquer!");
+    }
+}
+// Output:
+// >> Spawning in The Overworld...
+// >> Survive the Creeper timer & conquer!</code></pre>
+        </div>
+
+        <div class="auth-card">
+          <h2 id="auth-title" style="margin:0 0 8px; font-size:1.1rem; color:var(--color-overworld);">Student Sign In</h2>
+          <p class="auth-subtitle" style="margin:0 0 16px; font-size:0.84rem; color:var(--text-muted); line-height:1.5;">
+            Enter your FCSIT cadet credentials to spawn into the Java coding realms.
+          </p>
+
+          <form id="auth-form" class="auth-form">
+            <label for="username-input">MATRIC / USERNAME</label>
+            <input type="text" id="username-input" placeholder="e.g. ali or 23001234" pattern="[A-Za-z0-9_@.-]{3,20}" title="3-20 characters: letters, numbers, _, @, ., -" required autocomplete="username" />
+
+            <label for="password-input">PASSWORD</label>
+            <input type="password" id="password-input" placeholder="••••••" required autocomplete="current-password" />
+
+            <button type="submit" id="auth-submit-btn" class="btn-primary-full">Enter Realm</button>
+          </form>
+
+          <div class="auth-toggle-row">
+            <a href="#" id="toggle-auth-mode">Don't have an account? Register</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD / COMMAND CENTER VIEW -->
+    <section id="view-dashboard" class="view-section">
+      <div id="out-of-hearts-banner" class="out-of-hearts-bar" style="display:none;">
+        <span>💔 You have 0 Health Hearts left! Drink a Reviving Potion to continue your WIX1002 quests.</span>
+        <button type="button" id="refill-hearts-btn" class="btn-potion">🧪 Drink Reviving Potion</button>
+      </div>
+
+      <div class="bento-card welcome-banner">
+        <div class="welcome-left">
+          <div class="mastery-ring-box">
+            <span id="mastery-percent">0%</span>
+          </div>
+          <div>
+            <h2 style="margin:0 0 6px; font-size:1.05rem;">Welcome back, <span class="user-name-display" id="dashboard-username" style="color:var(--color-overworld);">Cadet</span>!</h2>
+            <p style="margin:0; font-size:0.84rem; color:var(--text-muted);">WIX1002 Fundamentals of Programming • Minecraft Coding Adventure</p>
+          </div>
+        </div>
+
+        <div class="welcome-stats">
+          <div>
+            <div class="stat-label">TOTAL SCORE</div>
+            <div class="stat-big stat-xp-val" style="color:var(--color-overworld);">0</div>
+          </div>
+          <div>
+            <div class="stat-label">STREAK STATUS</div>
+            <div class="stat-big stat-streak-val" style="color:var(--color-amber);">0 🔥</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="voxel-avatar-forge-host"></div>
+
+      <div class="bento-card">
+        <h3 style="margin:0 0 6px; font-size:0.98rem;">WIX1002 Dimension Progression Track</h3>
+        <p style="margin:0 0 18px; font-size:0.84rem; color:var(--text-muted);">
+          Clear prerequisite stages across Overworld, Nether & The End to unlock advanced OOP.
+        </p>
+
+        <div class="minigame-launchers">
+          <div class="bento-card launcher-card dimension-overworld" data-launch-mode="BUG_HUNTER" style="margin-bottom:0;">
+            <div class="mode-icon">🌿</div>
+            <h3 style="font-size:0.92rem; color:var(--color-overworld);">The Overworld: Bug Hunter</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Live Java code patching with line gutters, Tab indentation & Creeper countdown defense.</p>
+            <span style="font-size:0.78rem; color:var(--color-overworld); font-weight:700;">Enter Overworld →</span>
+          </div>
+
+          <div class="bento-card launcher-card dimension-nether" data-launch-mode="OUTPUT_PREDICTOR" style="margin-bottom:0;">
+            <div class="mode-icon">🔥</div>
+            <h3 style="font-size:0.92rem; color:var(--color-nether);">The Nether: Output Predictor</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Execution trace trials. Predict exact console output or use instant 1–4 shortcut keys.</p>
+            <span style="font-size:0.78rem; color:var(--color-nether); font-weight:700;">Enter Nether →</span>
+          </div>
+
+          <div class="bento-card launcher-card dimension-end" data-launch-mode="CODE_BLOCKS" style="margin-bottom:0;">
+            <div class="mode-icon">🔮</div>
+            <h3 style="font-size:0.92rem; color:var(--color-end);">The End: Code Blocks</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Ender Boss Parsons puzzle. Drag-and-drop or reorder scrambled Java statements.</p>
+            <span style="font-size:0.78rem; color:var(--color-end); font-weight:700;">Enter The End →</span>
+          </div>
+        </div>
+
+        <div id="stages-grid" class="stages-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. ARENA VIEW -->
+    <section id="view-arena" class="view-section">
+      <div class="bento-card arena-topbar">
+        <div class="arena-meta">
+          <span id="arena-mode-badge" class="badge-pill">The Overworld</span>
+          <h2 id="arena-title" style="margin:0; font-size:0.98rem;">Challenge Title</h2>
+          <span id="arena-diff-badge" class="badge-diff">EASY</span>
+        </div>
+        <div class="arena-controls">
+          <div id="arena-timer" class="timer-box">60s</div>
+          <button type="button" id="arena-submit-btn" class="btn-primary">Submit Solution</button>
+          <button type="button" id="arena-next-btn" class="btn-next" style="display:none;">Next Quest →</button>
+        </div>
+      </div>
+
+      <div class="arena-workspace">
+        <div class="bento-card">
+          <div class="pane-header">
+            <span>Problem Workspace</span>
+            <span>OpenJDK 21 Compiler</span>
+          </div>
+          <div id="game-render-area"></div>
+        </div>
+
+        <div class="bento-card">
+          <div class="pane-header">
+            <span>Runtime Console & Sensei</span>
+            <span>jvm-sandbox@um</span>
+          </div>
+
+          <div class="ai-sensei-box">
+            <div class="ai-sensei-title">🤖 AI CODING SENSEI • AST ANALYSIS</div>
+            <p id="ai-sensei-text" style="margin:0; font-size:0.84rem; line-height:1.5;">Submit your Java solution before the timer expires!</p>
+          </div>
+
+          <div id="runtime-output" class="runtime-terminal">
+            <div style="color:var(--text-muted);">[JVM Runtime Initialized] Ready...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEADERBOARD VIEW -->
+    <section id="view-leaderboard" class="view-section">
+      <div class="leaderboard-header" style="text-align:center; margin-bottom:20px;">
+        <h2 style="margin:0 0 6px; font-size:1.15rem;">FCSIT WIX1002 Hall of Fame</h2>
+        <p style="margin:0; font-size:0.84rem; color:#e2e8f0;">Top Java cadets across Overworld, Nether & The End dimensions.</p>
+      </div>
+
+      <div id="podium-container" class="podium-grid"></div>
+
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Student Cadets</th>
+            <th>Mastery XP</th>
+            <th>Streak</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="js/app.js?v=4"></script>
+</body>
+</html>
